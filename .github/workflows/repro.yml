@@ -1,0 +1,31 @@
+name: Reproduce
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.13", "3.14"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+
+      - name: Set up Python
+        run: uv python install ${{ matrix.python-version }}
+
+      - name: Show versions
+        run: |
+          uv run python -c "import sys; print(f'Python {sys.version}')"
+          uv run python -c "import google.protobuf; print(f'protobuf {google.protobuf.__version__}')"
+
+      - name: Run reproduction test
+        run: uv run pytest test_repro.py -v

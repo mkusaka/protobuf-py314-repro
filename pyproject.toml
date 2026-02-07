@@ -1,0 +1,9 @@
+[project]
+name = "protobuf-py314-repro"
+version = "0.1.0"
+description = "Minimal reproduction: protobuf 4.x fails on Python 3.14 with 'Metaclasses with custom tp_new are not supported'"
+requires-python = ">=3.13"
+dependencies = [
+    "protobuf>=4.24,<5",
+    "pytest",
+]
